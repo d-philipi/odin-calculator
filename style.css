@@ -1,0 +1,21 @@
+* {}
+
+body {}
+
+#container {}
+
+#title {}
+
+#flash {}
+
+.info {}
+
+.calculator {
+    .display {}
+
+    .buttons {
+        .numbers {}
+
+        .operators {}
+    }
+}
