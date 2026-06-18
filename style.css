@@ -1,3 +1,10 @@
+@font-face {
+    font-family: 'Digital-7';
+    src: url('./fonts/digital-7.regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -19,6 +26,8 @@ body {
 }
 
 #title {
+    font-family: 'Digital-7', monospace;
+    text-transform: uppercase;
     font-size: 2rem;
     font-weight: bold;
     margin-bottom: 20px;
@@ -50,7 +59,6 @@ body {
 }
 
 .info {
-    font-size: 1rem;
     margin-bottom: 20px;
     color: #f0f0f0;
     text-align: center;
@@ -58,7 +66,94 @@ body {
     border: 1px solid #1a1a1a;
     border-radius: 10px;
     width: 600px;
-    height: 400px;
+    height: 450px;
+
+    .info-title {
+        font-size: 1rem;
+        font-weight: bold;
+        color: #f0f0f0;
+        text-align: center;
+    }
+
+    .info-section {
+        padding: 10px;
+
+        .info-description {
+            font-size: 0.8rem;
+            text-align: left;
+            margin-bottom: 5px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .info-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            text-align: left;
+            color: #007bff;
+        }
+
+        .info-list {
+            font-size: 0.8rem;
+            list-style: none;
+            text-align: left;
+            padding: 0;
+            margin: 0;
+
+            h2 {
+                font-size: 0.8rem;
+                font-weight: bold;
+                text-align: left;
+                color: #f0f0f0;
+            }
+
+            .info-sublist {
+                display: flex;
+                gap: 10px;
+                list-style: none;
+                text-align: left;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    font-size: 0.8rem;
+                }
+
+                .info-op {
+                    text-align: left;
+                    color: #f0f0f0;
+                }
+
+                .op-symbol {
+                    font-weight: bold;
+                    color: #ffff43;
+                }
+            }
+
+            .function-key {
+                font-size: 0.8rem;
+                font-weight: bold;
+                text-align: left;
+                color: #ffff43;
+            }
+            .function-desc {
+                font-size: 0.8rem;
+                font-style: italic;
+            }
+        }
+    }
+    .info-footer {
+        font-size: 0.8rem;
+        font-style: italic;
+        font-weight: bold;
+        text-align: center;
+        color: #1c8618;
+        text-shadow: 1px 1px 20px #00ff00;
+    }
 }
 
 .calculator {
@@ -71,14 +166,17 @@ body {
     height: 400px;
 
     .display {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
         width: 400px;
+        font-family: 'Digital-7', monospace;
         min-height: 100px;
         border: 1px solid #1a1a1a;
         border-radius: 10px;
         padding: 10px;
-        font-size: 1.5rem;
+        font-size: 5.5rem;
         font-weight: bold;
-        text-align: right;
         background-color: #1a1a1c;
     }
 
@@ -115,10 +213,12 @@ body {
                 overflow: hidden;
                 transition: transform 0.3s ease;
                 box-shadow: 0 0 10px rgba(82, 82, 82, 0.5);
+
                 &:hover {
                     transform: scale(1.1);
                     box-shadow: 0 0 10px rgba(0, 40, 184, 0.5);
                 }
+
                 &::before {
                     content: '';
                     position: absolute;
@@ -169,10 +269,12 @@ body {
                     background-color: #02000e;
                     border: 1px solid #1a1a1a;
                     box-shadow: 0 0 10px rgba(82, 82, 82, 0.5);
+
                     &:hover {
                         transform: scale(1.1);
                         box-shadow: 0 0 10px rgba(0, 40, 184, 0.5);
                     }
+
                     &::before {
                         content: '';
                         position: absolute;
@@ -188,6 +290,7 @@ body {
                         pointer-events: none;
                         z-index: -1;
                     }
+
                     &:hover::before {
                         opacity: 1;
                         transform: translate(-50%, -50%) scale(1);
@@ -219,12 +322,15 @@ body {
                     background-color: #02000e;
                     border: 1px solid #1a1a1a;
                     transition: transform 0.3s ease;
+
                     &:hover {
                         transform: scale(1.1);
                     }
+
                     &:first-child {
                         box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
                     }
+
                     &:first-child::before {
                         content: '';
                         position: absolute;
@@ -244,6 +350,7 @@ body {
                     &:last-child {
                         box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
                     }
+
                     &:last-child::before {
                         content: '';
                         position: absolute;
@@ -259,6 +366,7 @@ body {
                         pointer-events: none;
                         z-index: -1;
                     }
+
                     &:hover::before {
                         opacity: 1;
                         transform: translate(-50%, -50%) scale(1);
