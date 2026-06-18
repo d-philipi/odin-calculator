@@ -9,23 +9,29 @@ const operators = document.querySelector('.operators');
 
 title.textContent = 'Calculator';
 
-info.textContent = `This is a calculator
-The calculator is a project for The Odin Project.
-It is a simple calculator that can be used to perform basic arithmetic operations.
-The calculator is built using HTML, CSS, and JavaScript.
-`;
+info.textContent = `
+Welcome to the Odin Calculator!
 
-numbers.innerHTML = `
-    <li class="number">0</li>
-    <li class="number">1</li>
-    <li class="number">2</li>
-    <li class="number">3</li>
-    <li class="number">4</li>
-    <li class="number">5</li>
-    <li class="number">6</li>
-    <li class="number">7</li>
-    <li class="number">8</li>
-    <li class="number">9</li>
+This project is a stylish calculator created for The Odin Project, built with HTML, CSS, and JavaScript. It features a modern, interactive interface with glowing effects and responsive button animations.
+
+You can use the calculator to perform the following operations:
+- Basic arithmetic: 
+    • Addition (+)
+    • Subtraction (-)
+    • Multiplication (*)
+    • Division (/)
+
+Functions available:
+- "C" (Clear): Resets the calculator, clearing all current entries and results.
+- "=" (Equals): Calculates and displays the result of the entered expression.
+
+How to use:
+- Click directly on the number and operator buttons to build your calculation.
+- Only valid mathematical sequences are accepted; invalid inputs will be ignored.
+- The display shows your current input and results, and updates as you interact.
+- Enjoy the glowing visual feedback as you move your mouse and interact with the calculator!
+
+Feel free to experiment, perform quick math, and experience the interactive design!
 `;
 
 operators.innerHTML = `
@@ -40,6 +46,10 @@ operators.innerHTML = `
         <li class="function">=</li>
     </ul>
 `;
+
+for (let i = 0; i < 10; i++) {
+    numbers.innerHTML += `<li class="number">${i}</li>`;
+}
 
 document.addEventListener('mousemove', (e) => {
     flash.style.display = 'block';
