@@ -250,8 +250,9 @@ body {
             .operator-container {
                 display: flex;
                 flex-wrap: wrap;
+                justify-content: flex-start;
                 gap: 10px;
-                flex: 0.33 1 auto;
+                flex: 0.50 1 auto;
 
                 .operator {
                     display: flex;
@@ -301,18 +302,18 @@ body {
 
             .functions {
                 display: flex;
-                justify-content: center;
-                align-items: center;
+                flex-wrap: wrap;
+                justify-content: flex-end;
                 gap: 10px;
-                flex: 0.66 1 auto;
+                flex: 0.50 1 auto;
 
                 .function {
                     display: flex;
                     justify-content: center;
                     align-items: center;
-                    width: 100px;
-                    height: 100px;
-                    border-radius: 50%;
+                    width: 80px;
+                    height: 60px;
+                    border-radius: 10px;
                     font-size: 2rem;
                     font-weight: bold;
                     cursor: pointer;
@@ -322,16 +323,33 @@ body {
                     background-color: #02000e;
                     border: 1px solid #1a1a1a;
                     transition: transform 0.3s ease;
+                    box-shadow: 0 0 10px rgba(82, 82, 82, 0.5);
 
                     &:hover {
                         transform: scale(1.1);
+                        box-shadow: 0 0 10px rgba(0, 40, 184, 0.5);
+                    }
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        left: 50%;
+                        top: 50%;
+                        width: 80%;
+                        height: 80%;
+                        transform: translate(-50%, -50%) scale(0.5);
+                        background: radial-gradient(circle, rgba(0, 40, 184, 1) 0%, transparent 80%);
+                        filter: blur(5px);
+                        opacity: 0;
+                        transition: opacity 0.3s ease, transform 0.3s ease;
+                        pointer-events: none;
+                        z-index: -1;
                     }
 
-                    &:first-child {
+                    &:nth-child(3) {
                         box-shadow: 0 0 25px rgba(255, 0, 0, 0.5);
                     }
 
-                    &:first-child::before {
+                    &:nth-child(3)::before {
                         content: '';
                         position: absolute;
                         left: 50%;

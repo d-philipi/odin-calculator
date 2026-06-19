@@ -13,6 +13,10 @@ let operator = '';
 
 let currentOperation = numberLeft + operator + numberRight;
 
+const groupNumbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+const groupOperators = ['+', '-', '*', '/'];
+const groupFunctions = ['.', '⌫', 'C', '='];
+
 title.textContent = 'Calculator';
 
 info.innerHTML = `
@@ -60,20 +64,17 @@ info.innerHTML = `
 
 operators.innerHTML = `
     <ul class="operator-container">
-        <li class="operator">+</li>
-        <li class="operator">-</li>
-        <li class="operator">*</li>
-        <li class="operator">/</li>
+    ${groupOperators.map(operator => `<li class="operator">${operator}</li>`).join('')}
     </ul>
     <ul class="functions">
-        <li class="function">C</li>
-        <li class="function">=</li>
+    ${groupFunctions.map(operator => `<li class="function">${operator}</li>`).join('')}
     </ul>
 `;
 
-for (let i = 0; i < 10; i++) {
-    numbers.innerHTML += `<li class="number">${i}</li>`;
-}
+groupNumbers.forEach(number => {
+    numbers.innerHTML += `<li class="number">${number}</li>`;
+});
+
 
 const clearCalculator = () => {
     numberLeft = '';
@@ -125,6 +126,80 @@ const displayResult = (result) => {
     updateDisplay();
 }
 
+const deleteLastCharacter = () => {
+    if (currentOperation === '') {
+        return;
+    }
+    if (numberRight !== '') {
+        numberRight = numberRight.slice(0, -1);
+    } else if (operator !== '') {
+        operator = '';
+    } else {
+        numberLeft = numberLeft.slice(0, -1);
+    }
+}
+
+const addDecimal = () => {
+    if (numberRight !== '' && !numberRight.includes('.')) {
+        numberRight += '.';
+    }
+    if (numberRight === '' && operator !== '') {
+        numberRight = '0.';
+    }
+    if (numberLeft !== '' && !numberLeft.includes('.') && operator === '') {
+        numberLeft += '.';
+    }
+    if (numberLeft === '' && operator === '') {
+        numberLeft = '0.';
+    }
+}
+
+const handleNumberClick = (e) => {
+    if (currentOperation === 'Error') {
+        clearCalculator();
+        updateDisplay();
+    }
+    if ((e.target.classList.contains('number') || groupNumbers.includes(e.key)) && operator === '') {
+        numberLeft += e.target.classList.contains('number') ? e.target.textContent : e.key;
+        updateDisplay();
+    }
+    if ((e.target.classList.contains('number') || groupNumbers.includes(e.key)) && operator !== '') {
+        numberRight += e.target.classList.contains('number') ? e.target.textContent : e.key;
+        updateDisplay();
+    }
+}
+
+const handleOperatorClick = (e) => {
+    if (e.target.classList.contains('operator') || groupOperators.includes(e.key)) {
+        if (numberRight !== '') {
+            displayResult(calculate());
+        } else {
+            operator = e.target.classList.contains('operator') ? e.target.textContent : e.key;
+            updateDisplay();
+        }
+    }
+    if (e.target.classList.contains('function') || groupFunctions.includes(e.key)) {
+        if (e.target.innerText === 'C' || e.key === 'Delete') {
+            clearCalculator();
+            updateDisplay();
+        }
+        if (e.target.innerText === '=' || e.key === 'Enter') {
+            const result = calculate();
+            if (result || result === 0) {
+                displayResult(result);
+            }
+        }
+        if (e.target.innerText === '⌫' || e.key === 'Backspace') {
+            deleteLastCharacter();
+            updateDisplay();
+        }
+        if (e.target.innerText === '.' || e.key === '.') {
+            addDecimal();
+            updateDisplay();
+        }
+    }
+}
+
 document.addEventListener('mousemove', (e) => {
     flash.style.display = 'block';
     flash.style.left = e.clientX - 75 + 'px';
@@ -135,40 +210,37 @@ document.addEventListener('mouseleave', (e) => {
     flash.style.display = 'none';
 });
 
-numbers.addEventListener('click', (e) => {
-    if (currentOperation === 'Error') {
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace') {
+        deleteLastCharacter();
+        updateDisplay();
+    }
+    if (e.key === '.') {
+        addDecimal();
+        updateDisplay();
+    }
+    if (e.key === 'Delete') {
         clearCalculator();
         updateDisplay();
     }
-    if (e.target.classList.contains('number') && operator === '') {
-        numberLeft += e.target.textContent;
-        updateDisplay();
+    if (e.key === 'Enter') {
+        const result = calculate();
+        if (result || result === 0) {
+            displayResult(result);
+        }
     }
-    if (e.target.classList.contains('number') && operator !== '') {
-        numberRight += e.target.textContent;
-        updateDisplay();
+    if (groupNumbers.includes(e.key)) {
+        handleNumberClick(e);
+    }
+    if (groupOperators.includes(e.key)) {
+        handleOperatorClick(e);
     }
 });
 
+numbers.addEventListener('click', (e) => {
+    handleNumberClick(e);
+});
+
 operators.addEventListener('click', (e) => {
-    if (e.target.classList.contains('operator')) {
-        if (operator !== '') {
-            displayResult(calculate());
-        } else {
-            operator = e.target.textContent;
-            updateDisplay();
-        }
-    }
-    if (e.target.classList.contains('function')) {
-        if (e.target.innerText === 'C') {
-            clearCalculator();
-            updateDisplay();
-        }
-        if (e.target.innerText === '=') {
-            const result = calculate();
-            if (result || result === 0) {
-                displayResult(result);
-            }
-        }
-    }
+    handleOperatorClick(e);
 });
